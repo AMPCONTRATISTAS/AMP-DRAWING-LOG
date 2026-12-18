@@ -4,7 +4,7 @@
 :root[data-theme="dark"]{color-scheme:dark}html[data-theme="dark"] body{background:#101923;color:#e3edf7}html[data-theme="dark"] section,html[data-theme="dark"] dialog,html[data-theme="dark"] .kpi{background:#182636;border-color:#344658}html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] button{background:#203246;color:#e3edf7;border-color:#485d72}html[data-theme="dark"] button.primary{background:#2373a5;color:white}html[data-theme="dark"] th,html[data-theme="dark"] .pill{background:#26394d}html[data-theme="dark"] td{border-color:#344658}html[data-theme="dark"] .muted,html[data-theme="dark"] small,html[data-theme="dark"] .foot{color:#a9bfd2}html[data-theme="dark"] .good{color:#66d9ae}html[data-theme="dark"] .bad{color:#ff9c93}html[data-theme="dark"] .bar{background:#344658}html[data-theme="dark"] svg g{fill:#b9cbdc}nav{display:flex;gap:10px;margin-bottom:15px}.activeTab{border-bottom:3px solid #2686bf}td:first-child,th:first-child{min-width:42px;width:42px;max-width:42px}td:nth-child(2){min-width:220px;max-width:350px;overflow-wrap:anywhere}.bulk{border:1px solid #90a9be;padding:12px;border-radius:8px;margin:12px 0}.bulk label{min-width:100px}.projectChoices{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:270px;overflow:auto;margin:12px 0}.projectChoices label{flex-direction:row;align-items:center}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}.chartline{margin:9px 0}.chartline span{display:flex;justify-content:space-between;gap:8px}.chartline .bar{margin:4px 0}.adminlist{max-height:300px;overflow:auto}.adminlist div{padding:8px;border-bottom:1px solid #8191a340}textarea{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid #8191a3;background:transparent;color:inherit}button.danger{color:#bd3026}html[data-theme="dark"] button.danger{color:#ff9c93}input[type=file]{max-width:100%}header button{margin-left:8px}
  .auditWide td:first-child{white-space:nowrap;min-width:190px;word-break:normal;overflow-wrap:normal}.auditWide td:nth-child(2){min-width:210px}.auditWide td:last-child{min-width:250px;overflow-wrap:anywhere} #auditPanel .tablewrap table{min-width:760px}#routePanel table{table-layout:auto;width:100%}#routePanel td:first-child,#routePanel th:first-child{min-width:200px;width:25%;max-width:none;white-space:normal;word-break:normal}#routePanel td:nth-child(2){max-width:none;overflow-wrap:anywhere}#routeStatus,#localInfo{white-space:pre-wrap}</style><style>.box36{margin:12px 0;padding:12px;border:1px solid #91a8ba;border-radius:12px}.box36:empty{display:none}.box36 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.box36 h3{margin:0 0 10px}.box36 summary{cursor:pointer;font-weight:600}.box36 p{margin:6px 0}.box36 td{white-space:nowrap}</style></head><body><header><div><h1>AMP · Control de entregables</h1><div style="opacity:.8;font-size:12px">Planeación y seguimiento de ingeniería · V30</div></div><div><a href="https://ampcontratistas.github.io/control-horas/">Control de horas</a> <button id="theme" title="Cambiar tema" aria-label="Cambiar tema">☾</button> <button id="logout" hidden>Cerrar sesión</button></div></header><main>
 <div id="status" role="status" aria-live="polite" hidden></div><section id="login"><h2>Acceso al Control de Entregables</h2><p class="muted">Usa la misma cuenta del Control de Horas.</p><form id="loginForm"><label>Correo<input id="email" type="email" autocomplete="username" required></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Ingresar</button></form></section>
-<div id="app" hidden><nav><button id="tabWork" class="activeTab">Mis proyectos</button><button id="tabAdmin" hidden>Administración</button><button id="tabAudit">Auditoría BIM 360 / ACC</button></nav><div id="auditPanel" hidden><section><h2>Desktop Connector · conexión local por proyecto · V37</h2><label>Proyecto activo<select id="auditProject"></select></label><p id="auditProjectName" class="muted"></p><p class="muted">Selecciona una carpeta raíz de Autodesk Docs una vez en este equipo. La ruta relativa la configura Administración y se comparte entre los empleados asignados. El permiso de carpeta se guarda solo en este navegador. La lectura solicita solo nombres y rutas; Desktop Connector puede requerir sincronización. Si no responde, importa el CSV del lector local. Chrome o Edge deben autorizar el acceso.</p><div class="row"><label class="grow">Ruta relativa desde la raíz elegida<input id="localPath" readonly placeholder="Sin ruta configurada para este proyecto"></label><button id="localRoot">Autorizar raíz global</button><button id="localScan">Leer revisiones</button><button id="localDirect">Elegir ING, Planos o Revisiones</button><button id="localCancel" disabled>Cancelar lectura</button><button id="localForget">Olvidar conexión</button></div><p id="localInfo" class="muted"></p><details id="route36" hidden><summary></summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;padding:8px"></div></details><p class="muted">Selecciona el proyecto arriba. Solo la ruta relativa se guarda en Supabase; los permisos, archivos y resultados de lectura permanecen locales.</p><button id="auditImport" class="primary">Actualizar entregables</button> <button id="localCsv">Cargar CSV / Excel de revisiones</button> <button id="auditHits">Sincronizar diseño y AB</button><p id="hitDiagnostics" class="muted" role="status" aria-live="polite"></p><p class="muted">Actualizar entregables lee las revisiones si aún no hay resultados. No requiere Excel de construcción. Agrega códigos faltantes y ofrece sincronizar los hitos detectados, incluso si todos los códigos ya existen. R1 = R o, si falta R para ese código, A. R2 = letras siguientes. R3 = 0 y numéricas posteriores. AB es independiente. Solo se completan fechas reales. La fecha documental prevalece sobre HH. Desktop Connector usa la última modificación disponible, que puede diferir de la carga en ACC. En Planos se prioriza Revisiones, incluso vacía. Solo si falta se buscan carpetas como REV R, REV A o REV 0. Submittals, Memorias y AB se leen por separado. Las rutas ING incluyen Planos en Revisiones, Submittals y Memorias en sus subcarpetas. Un archivo sin revisión reconocible no genera fecha real.</p></section><section><details><summary>Configuración avanzada de códigos y revisiones</summary><h2>Detección de documentos</h2><p class="muted">Importa listados exportados o selecciona carpetas sincronizadas. No se conecta directamente a Autodesk ni se sube ningún archivo a Supabase. Los resultados se mantienen en memoria hasta cerrar o limpiar la página.</p><div class="row"><div class="row"><span id="profileInfo" class="muted"></span><button id="profileSave" type="button">Guardar patrón de este proyecto</button></div><label class="grow">Patrón de código (expresión regular; grupo 1 opcional)<input id="auditRegex" value="^(\d{4}-\d{3}-[A-Z]{2}\d+-[A-Z]{2}-\d{3})(?=$|[\s_-])"></label><label class="grow">Secuencia de revisiones (separadas por coma)<input id="auditOrder" value="R,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,S,T,U,V,W,X,Y,Z,0,1,2,3,4,5,6,7,8,9,10,AB"></label><label>Desde revisión de construcción<input id="auditFirst" value="0" size="5"></label></div><div class="row"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="auditAll" checked> Comparar también revisiones preliminares</label><label style="flex-direction:row;align-items:center"><input type="checkbox" id="auditSuffix"> Interpretar sufijo final como revisión (si aplica)</label></div><div class="row"><label>Longitud fija del código (0 = patrón)<input id="auditLength" type="number" min="0" value="0"></label><label>Longitud del sufijo después del código (0 = ninguno)<input id="auditSuffixLength" type="number" min="0" max="20" value="0"></label><label><span>El sufijo es la revisión</span><input type="checkbox" id="auditSuffixRev" checked></label><label>Probar nombre<input id="auditExample" value="3182-000-EL8-DW-100-0-DISTRIBUCION DE ILUMINACION.pdf"></label><button id="auditTest">Probar código</button></div><p id="auditTestResult" class="muted"></p><p class="muted">Si los códigos tienen otro formato, adapta el patrón. Ejemplo: <code>([A-Z]{2}\d-[A-Z]-\d+)</code>. No se usa la versión interna V1/V2 de ACC como revisión documental. Asigna manualmente la revisión de cada listado cuando no figure en sus datos.</p></details></section><section><h2>2. Comparación rápida con construcción</h2><p class="muted">Carga el Excel exportado de Compartidos con Construcción (incluyendo subcarpetas). Se compara automáticamente con las revisiones del proyecto. No se envía a Supabase.</p><div hidden class="row"><label>Revisión fija para la próxima carga (opcional)<input id="auditForced" placeholder="Ej. A, B, 0"></label><label>Excel de revisiones (varios)<input type="file" id="auditRev" multiple accept=".xlsx,.xls,.csv"></label><label>Carpeta local de revisiones<input type="file" id="auditFolder" webkitdirectory multiple></label></div><div class="row"><label hidden>Revisión fija de construcción (opcional)<input id="auditSharedForced" placeholder="Solo si todos son de esa revisión"></label><label>Excel Compartidos con Construcción<input type="file" id="auditShared" accept=".xlsx,.xls,.csv"></label></div><details><summary>Archivos cargados</summary><div id="auditSources"></div></details><div class="row"><button class="primary" id="auditRun">Comparar</button><button id="auditClear">Limpiar auditoría</button><button id="auditExport" disabled>Exportar reporte Excel</button></div><p id="auditStatus" role="status" class="muted"></p></section><div class="kpis" id="auditKpis"></div><section><h2>3. Resultado por código único</h2><p id="auditCount" class="muted"></p><button id="xlsAuditFiltered">Excel resultados filtrados</button><div class="row"><label class="grow">Buscar<input id="auditSearch"></label><label>Estado<select id="auditFilter"><option value="">Todos</option><option>Actualizado</option><option>Desactualizado</option><option>Faltante</option><option>Preliminar</option><option>Solo en construcción</option><option>Construcción más reciente</option><option>Sin listado de construcción</option></select></label></div><div class="tablewrap"><table><thead><tr><th>Código</th><th>Nombre</th><th>Última en revisiones</th><th>Última en construcción</th><th>Coincide</th></tr></thead><tbody id="auditRows" class="auditWide"></tbody></table></div></section><section><h2>Registros por revisar</h2><p id="issueCount" class="muted"></p><button id="xlsIssues">Excel incidencias</button><p class="muted">Los registros sin código o revisión reconocida no participan en la comparación. Corrige la configuración y vuelve a comparar.</p><div class="tablewrap"><table><thead><tr><th>Documento</th><th>Origen</th><th>Código</th><th>Revisión</th><th>Motivo</th></tr></thead><tbody id="auditIssues"></tbody></table></div></section></div>
+<div id="app" hidden><nav><button id="tabWork" class="activeTab">Mis proyectos</button><button id="tabAdmin" hidden>Administración</button><button id="tabAudit">Auditoría BIM 360 / ACC</button></nav><div id="auditPanel" hidden><section><h2>Desktop Connector · conexión local por proyecto · V38</h2><label>Proyecto activo<select id="auditProject"></select></label><p id="auditProjectName" class="muted"></p><p class="muted">Selecciona una carpeta raíz de Autodesk Docs una vez en este equipo. La ruta relativa la configura Administración y se comparte entre los empleados asignados. El permiso de carpeta se guarda solo en este navegador. La lectura solicita solo nombres y rutas; Desktop Connector puede requerir sincronización. Si no responde, importa el CSV del lector local. Chrome o Edge deben autorizar el acceso.</p><div class="row"><label class="grow">Ruta relativa desde la raíz elegida<input id="localPath" readonly placeholder="Sin ruta configurada para este proyecto"></label><button id="localRoot">Autorizar raíz global</button><button id="localScan">Leer revisiones</button><button id="localDirect">Elegir ING, Planos o Revisiones</button><button id="localCancel" disabled>Cancelar lectura</button><button id="localForget">Olvidar conexión</button></div><p id="localInfo" class="muted"></p><details id="route36" hidden><summary></summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;padding:8px"></div></details><p class="muted">Selecciona el proyecto arriba. Solo la ruta relativa se guarda en Supabase; los permisos, archivos y resultados de lectura permanecen locales.</p><button id="auditImport" class="primary">Actualizar entregables</button> <button id="localCsv">Cargar CSV / Excel de revisiones</button> <button id="auditHits">Sincronizar diseño y AB</button><p id="hitDiagnostics" class="muted" role="status" aria-live="polite"></p><p class="muted">Actualizar entregables lee las revisiones si aún no hay resultados. No requiere Excel de construcción. Agrega códigos faltantes y ofrece sincronizar los hitos detectados, incluso si todos los códigos ya existen. R1 = R o, si falta R para ese código, A. R2 = letras siguientes. R3 = 0 y numéricas posteriores. AB es independiente. Solo se completan fechas reales. La fecha documental prevalece sobre HH. Desktop Connector usa la última modificación disponible, que puede diferir de la carga en ACC. En Planos se prioriza Revisiones, incluso vacía. Solo si falta se buscan carpetas como REV R, REV A o REV 0. Submittals, Memorias y AB se leen por separado. Las rutas ING incluyen Planos en Revisiones, Submittals y Memorias en sus subcarpetas. Un archivo sin revisión reconocible no genera fecha real.</p></section><section><details><summary>Configuración avanzada de códigos y revisiones</summary><h2>Detección de documentos</h2><p class="muted">Importa listados exportados o selecciona carpetas sincronizadas. No se conecta directamente a Autodesk ni se sube ningún archivo a Supabase. Los resultados se mantienen en memoria hasta cerrar o limpiar la página.</p><div class="row"><div class="row"><span id="profileInfo" class="muted"></span><button id="profileSave" type="button">Guardar patrón de este proyecto</button></div><label class="grow">Patrón de código (expresión regular; grupo 1 opcional)<input id="auditRegex" value="^(\d{4}-\d{3}-[A-Z]{2}\d+-[A-Z]{2}-\d{3})(?=$|[\s_-])"></label><label class="grow">Secuencia de revisiones (separadas por coma)<input id="auditOrder" value="R,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,S,T,U,V,W,X,Y,Z,0,1,2,3,4,5,6,7,8,9,10,AB"></label><label>Desde revisión de construcción<input id="auditFirst" value="0" size="5"></label></div><div class="row"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="auditAll" checked> Comparar también revisiones preliminares</label><label style="flex-direction:row;align-items:center"><input type="checkbox" id="auditSuffix"> Interpretar sufijo final como revisión (si aplica)</label></div><div class="row"><label>Longitud fija del código (0 = patrón)<input id="auditLength" type="number" min="0" value="0"></label><label>Longitud del sufijo después del código (0 = ninguno)<input id="auditSuffixLength" type="number" min="0" max="20" value="0"></label><label><span>El sufijo es la revisión</span><input type="checkbox" id="auditSuffixRev" checked></label><label>Probar nombre<input id="auditExample" value="3182-000-EL8-DW-100-0-DISTRIBUCION DE ILUMINACION.pdf"></label><button id="auditTest">Probar código</button></div><p id="auditTestResult" class="muted"></p><p class="muted">Si los códigos tienen otro formato, adapta el patrón. Ejemplo: <code>([A-Z]{2}\d-[A-Z]-\d+)</code>. No se usa la versión interna V1/V2 de ACC como revisión documental. Asigna manualmente la revisión de cada listado cuando no figure en sus datos.</p></details></section><section><h2>2. Comparación rápida con construcción</h2><p class="muted">Carga el Excel exportado de Compartidos con Construcción (incluyendo subcarpetas). Se compara automáticamente con las revisiones del proyecto. No se envía a Supabase.</p><div hidden class="row"><label>Revisión fija para la próxima carga (opcional)<input id="auditForced" placeholder="Ej. A, B, 0"></label><label>Excel de revisiones (varios)<input type="file" id="auditRev" multiple accept=".xlsx,.xls,.csv"></label><label>Carpeta local de revisiones<input type="file" id="auditFolder" webkitdirectory multiple></label></div><div class="row"><label hidden>Revisión fija de construcción (opcional)<input id="auditSharedForced" placeholder="Solo si todos son de esa revisión"></label><label>Excel Compartidos con Construcción<input type="file" id="auditShared" accept=".xlsx,.xls,.csv"></label></div><details><summary>Archivos cargados</summary><div id="auditSources"></div></details><div class="row"><button class="primary" id="auditRun">Comparar</button><button id="auditClear">Limpiar auditoría</button><button id="auditExport" disabled>Exportar reporte Excel</button></div><p id="auditStatus" role="status" class="muted"></p></section><div class="kpis" id="auditKpis"></div><section><h2>3. Resultado por código único</h2><p id="auditCount" class="muted"></p><button id="xlsAuditFiltered">Excel resultados filtrados</button><div class="row"><label class="grow">Buscar<input id="auditSearch"></label><label>Estado<select id="auditFilter"><option value="">Todos</option><option>Actualizado</option><option>Desactualizado</option><option>Faltante</option><option>Preliminar</option><option>Solo en construcción</option><option>Construcción más reciente</option><option>Sin listado de construcción</option></select></label></div><div class="tablewrap"><table><thead><tr><th>Código</th><th>Nombre</th><th>Última en revisiones</th><th>Última en construcción</th><th>Coincide</th></tr></thead><tbody id="auditRows" class="auditWide"></tbody></table></div></section><section><h2>Registros por revisar</h2><p id="issueCount" class="muted"></p><button id="xlsIssues">Excel incidencias</button><p class="muted">Los registros sin código o revisión reconocida no participan en la comparación. Corrige la configuración y vuelve a comparar.</p><div class="tablewrap"><table><thead><tr><th>Documento</th><th>Origen</th><th>Código</th><th>Revisión</th><th>Motivo</th></tr></thead><tbody id="auditIssues"></tbody></table></div></section></div>
 <div id="adminPanel" hidden><section id="routePanel"><h2>Rutas BIM 360 por proyecto</h2><p class="muted">Pega la ruta completa de Windows o la relativa. Se guardará únicamente la parte posterior a ACCDocs / Autodesk Docs, compartida con los usuarios asignados.</p><label>Proyecto<select id="routeProject"></select></label><label>Ruta relativa<input id="routePath" placeholder="Escribe o pega la ruta relativa del proyecto"></label><div class="row"><button id="routeSave" class="primary">Guardar ruta</button><button id="routeClear">Quitar ruta</button><button id="routeReload">Actualizar listado</button></div><p id="routeStatus" class="muted"></p><p id="routeCount" class="muted"></p><button id="xlsRoutes">Excel rutas</button><div class="tablewrap"><table><thead><tr><th>Proyecto</th><th>Ruta relativa</th></tr></thead><tbody id="routeRows"></tbody></table></div></section><section id="weightsPanel" hidden><h2>Ponderaciones del proyecto</h2><label>Proyecto a configurar<select id="weightsProject"></select></label><h2>Ponderación por tipo de documento</h2><div class="row"><label>Planos (%)<input id="t0" type="number" min="0" max="100" step="0.01"></label><label>Memorias (%)<input id="t1" type="number" min="0" max="100" step="0.01"></label><label>Submittals (%)<input id="t2" type="number" min="0" max="100" step="0.01"></label><button id="redistribute">Redistribuir tipos vacíos</button></div><p id="typeInfo" class="muted"></p><p class="muted">La suma debe ser 100%. Si un tipo no existe, asigna 0% y redistribuye. El peso de cada documento se divide por la cantidad de su tipo. Guarda con el botón de abajo.</p><h2>Diseño · Ponderación y horas por tipo</h2><h3>Planos · Peso por revisión</h3><div class="row weights"><label>R1<input id="w0" type="number" min="0.01" step="any"></label><label>R2<input id="w1" type="number" min="0.01" step="any"></label><label>R3<input id="w2" type="number" min="0.01" step="any"></label></div><h3>Submittals</h3><div class="row weights"><label>R1 · HH<input type="number" min="0.01" step="any" id="sb350"></label><label>R2 · HH<input type="number" min="0.01" step="any" id="sb351"></label><label>R3 · HH<input type="number" min="0.01" step="any" id="sb352"></label><span class="muted" id="sb35Info"></span></div><h3>Memorias · Deja los tres campos vacíos si aún no hay tiempos</h3><div class="row weights"><label>R1 · HH<input type="number" min="0.01" step="any" id="mm350"></label><label>R2 · HH<input type="number" min="0.01" step="any" id="mm351"></label><label>R3 · HH<input type="number" min="0.01" step="any" id="mm352"></label><span class="muted" id="mm35Info"></span></div><h3>As Built · Presupuesto independiente</h3><div class="row"><label>Horas por plano incluido<input id="rate37" type="number" min="0" step="0.01" value="3"></label><span class="muted">Admite cero y decimales. No modifica las 21 horas de diseño.</span></div><div class="row"><button id="saveWeights" class="primary">Guardar ponderación y horas</button><span class="muted" id="weightInfo"></span></div><h3>Fechas reales desde Horas Hombre</h3><div class="row"><label><span><input type="checkbox" id="autoHHDate" checked> Mostrar fecha real provisional del hito activo</span></label><button id="saveHHDate">Guardar configuración HH</button></div><p class="muted">Las entregas cerradas conservan su fecha. Las horas anteriores a V25 no se reclasifican.</p><p class="muted">Diseño estándar por plano: 8 + 8 + 5 = 21 h. Los pesos relativos ajustan el avance. La suma se normaliza a 100%. As Built no forma parte de estos tres hitos.</p></section><section><h2>Asignación de proyectos</h2><p class="muted">Los ingenieros solo pueden consultar y editar proyectos asignados aquí. Los permisos son exclusivos de este módulo.</p><label>Empleado<select id="assignPerson"></select></label><div id="projectChoices" class="projectChoices"></div><div class="row"><button id="assignAdd" class="primary">Asignar seleccionados</button><button id="assignRemove">Revocar seleccionados</button></div><p id="assignCount" class="muted"></p><button id="xlsAssignments">Excel asignaciones</button><div id="assignList" class="adminlist"></div></section><section id="masterPanel" hidden><h2>Administradores adicionales de Entregables</h2><p class="muted">Solo Rodrigo y Roberto pueden conceder este rol. No concede administración de Horas Hombre. Los administradores generales existentes conservan acceso.</p><label>Empleado<select id="adminPerson"></select></label><div class="row"><button id="adminAdd" class="primary">Conceder rol</button><button id="adminRemove">Retirar rol adicional</button></div><button id="xlsAdmins">Excel administradores adicionales</button><div id="adminList" class="adminlist"></div></section></div><section id="globalSyncPanel"><h2>Actualización automática BIM 360 · todos mis proyectos</h2><p class="muted">Al iniciar sesión se leen las rutas configuradas con el permiso local de Autodesk Docs. Se sincronizan etapas y fechas disponibles de entregables existentes; los nuevos se agregan solo con confirmación desde Auditoría.</p><div class="row"><button id="globalRoot" class="primary">Autorizar / reconectar raíz global</button><button id="globalStart">Actualizar todos los proyectos</button><button id="globalStop" disabled>Cancelar lectura global</button></div><p id="globalState" role="status" aria-live="polite">Preparando conexión…</p><details><summary>Resumen por proyecto</summary><div class="tablewrap"><table><thead><tr><th>Proyecto</th><th>Resultado</th></tr></thead><tbody id="globalRows"></tbody></table></div></details></section><div id="workPanel"><section id="localNotice" hidden><div class="row"><span id="localNoticeText" class="grow"></span><button id="localReview">Revisar entregables detectados</button></div></section><section><div class="row"><label class="grow">Proyecto<select id="project"></select></label><label>Etapa<select id="phase35"><option value="design">Diseño · R1 a R3</option><option value="ab">As Built · AB</option></select></label><label>Fecha de corte<input id="cut" type="date"></label><button id="reload">Actualizar</button><button id="export">Excel completo del proyecto</button></div><p class="muted">Se utiliza el catálogo activo de Control de Horas. Las horas se muestran acumuladas hasta la consulta (no se usan para medir el avance físico).</p></section>
 
 <style>#workPanel.abMode>#abPanel~section,#workPanel.abMode>#kpis{display:none}#abBody small{display:block}.zoom35{overflow:auto;max-height:68vh;overscroll-behavior:contain}.zoom35 svg{display:block}.zbar{display:flex;align-items:center;gap:8px;margin:12px 0}.zbar button{padding:5px 12px}.zbar output{min-width:48px;text-align:center}.zoom35>div{outline-offset:-2px}.zoom35.big svg{max-height:none!important;width:100%!important;height:auto!important}.zbar span{font-size:12px}</style>
@@ -17,8 +17,43 @@
 </style>
 <div id="switch37"><button id="s37" aria-pressed="true">Curva S</button><button id="h37" aria-pressed="false">Carga semanal · HH</button></div>
 <div id="wk37" hidden><div class="box36" id="weekBalance37"></div>
-<div class="row"><label class="member37">Responsable<select id="person37"></select></label><label>Hitos<select id="status37"><option value="all">Todos los programados</option><option value="open">Pendientes al corte</option><option value="net">Saldo de HH tras consumo</option></select></label><button id="excel37">Excel semanal</button></div>
-<div id="cards37"></div>
+<div class="row"><label class="member37">Responsable<select id="person37"></select></label><label>Hitos<select id="status37"><option value="all">Todos los programados</option><option value="open">Pendientes al corte</option><option value="net">Saldo de HH tras consumo</option><option value="pending38">Pendientes con saldo</option></select></label><button id="excel37">Excel semanal</button></div>
+<div id="cards37"></div><style>
+#wk37 .sim38{border:1px solid #649cb780;border-top:4px solid var(--ink37);padding:14px;border-radius:10px;margin:14px 0}
+.sim38 h3{margin:0}.sim38 label{font-size:13px}.sim38 label input[type=checkbox]{width:auto;vertical-align:middle}
+#out3837{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px;margin:10px 0}
+#out3837 div{border-radius:7px;padding:10px;background:#3685ae13}
+#out3837 strong{display:block;font-size:21px}
+#wk37 .sim38 td,#wk37 .sim38 th{font-size:13px}#wk37 #people37 table{min-width:970px}
+#wk37 .sim38 table tr>:first-child{min-width:108px!important;width:auto!important}
+#wk37 .sim38 tr.sel38{background:#4086b11a}
+#wk37 .sim38 .sc38{overflow:auto;max-height:360px}
+#wk37 .sim38 button{white-space:normal}#wk37 .sim38 .ok38{color:var(--cap37);font-weight:bold}
+#ahead3837{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0 18px}#ahead3837 div{padding:10px;border-left:4px solid var(--cap37);background:#13836d10}#ahead3837 strong{display:block;font-size:16px}#wk37 .sim38 .sc38 table{min-width:830px}#wk37 #daily3837 td,#wk37 #rota3837 td{min-width:125px}#wk37 #daily3837 select{width:115px}#wk37 #daily3837 table tr>:first-child,#wk37 #rota3837 table tr>:first-child{min-width:150px!important}</style>
+<section class="sim38" id="box3837">
+<div class="spread37"><h3>Simulador de personal de apoyo</h3><button type="button" id="jump3837">Ver apoyo por responsable ↓</button></div>
+<div class="row">
+<label>Apoyos adicionales<input id="pool3837" type="number" min="0" step="1" value="0"></label>
+<label>Horas semanales por apoyo<input type="number" id="hours3837" step="0.01" min="0.05" max="168" placeholder="Auto"></label>
+<label>Repartir primero a<select id="priority3837"><option value="*">Todos proporcionalmente</option></select></label>
+<label><input id="free3837" type="checkbox"> Usar horas libres del equipo</label>
+</div>
+<div class="spread37"><div class="row"><button type="button" data-nav38="-m">‹ Mes</button><button type="button" data-nav38="-w">‹ Semana</button></div><strong id="weeklabel3837"></strong><div class="row"><button type="button" data-nav38="+w">Semana ›</button><button type="button" data-nav38="+m">Mes ›</button></div></div>
+<div class="row"><label>Distribución diaria<select id="mode3837"><option value="even">Nivelar sin rebasar la entrega</option><option value="due">Todo en la fecha de entrega</option></select></label><span class="note37">Las horas semanales se dividen entre cinco días. Los vencimientos de fin de semana se atienden a más tardar el viernes.</span></div>
+<div id="hint3837" class="note37"></div><div id="out3837" aria-live="polite"></div>
+<div id="summary3837" class="note37"></div>
+<div id="ahead3837"></div>
+<h3>Necesidad diaria por responsable</h3><p class="note37">Las personas por fila se redondean por separado. El total comparte sus horas. Cambia la prioridad de cualquier día para dirigir el apoyo.</p>
+<div id="daily3837" class="sc38"></div>
+<h3 style="margin-top:14px">Rotación de lunes a viernes</h3><div id="rota3837" class="sc38"></div>
+<details id="months3837"><summary>Apoyos por mes · ajustar cantidad y consultar picos</summary>
+<div class="row"><label>Mes<select id="month3837"></select></label><label>Apoyos de ese mes<input type="number" min="0" step="1" placeholder="General" id="qty3837"></label><button type="button" id="clear3837">Usar cantidad general en todos los meses</button></div>
+<div id="monthly3837" class="sc38"></div><p class="note37">El pico es la mayor cantidad de apoyos simultáneos en un día del mes. Los días de una misma semana pueden tener cantidades distintas si cambia el mes. Pulsa una fecha para ver el reparto. Una casilla vacía hereda la cantidad general.</p></details>
+<details><summary>Cómo interpretar los apoyos</summary>
+<p class="note37">El exceso de cada responsable se divide entre las horas de un apoyo. La tabla diaria muestra el exceso después de aplicar las horas internas. Se nivela el trabajo de cada titular desde el lunes hasta las fechas límite, sin mover entregas entre semanas. La opción Pendientes con saldo descuenta primero las HH capturadas en orden R1, R2 y R3, y después omite los hitos atendidos al corte. Se supone que cada actividad admite trabajo anticipado, divisible y simultáneo. No se descuentan festivos automáticamente. La columna de personas exclusivas redondea por responsable. El equipo compartido redondea una sola vez por día. Cada día se cuenta en su mes calendario. Cada apoyo puede colaborar con varios responsables en la semana. Las horas libres internas solo se transfieren si activas esa opción. El reparto se calcula por semana y no traslada faltantes a otra semana.</p>
+<p class="note37">La gráfica original conserva la capacidad de los titulares. Esta simulación usa el proyecto completo, incluso al filtrar una persona. Respeta el selector de hitos. Para descontar capturas y omitir hitos atendidos, elige «Pendientes con saldo». Los hitos sin fecha quedan fuera. La capacidad automática depende del año. Las cantidades se conservan por proyecto en este navegador. No se modifican responsables ni fechas.</p></details>
+</section>
+
 <div class="spread37"><strong id="range37"></strong><div class="switch37"><button id="back37" aria-label="Semanas anteriores">Anterior</button><button id="cut37">Ir al corte</button><button id="next37" aria-label="Semanas siguientes">Siguiente</button><select id="size37" aria-label="Semanas visibles"><option value="4">4 semanas</option><option value="8">8 semanas</option><option selected value="12">12 semanas</option><option value="26">26 semanas</option></select></div></div>
 <div class="note37"><i class="legend37" style="background:var(--ink37)"></i>HH programadas <i class="legend37" style="background:var(--risk37)"></i>Exceso <i class="legend37" style="background:var(--cap37);height:3px;vertical-align:middle"></i>Capacidad <b class="risk37"> &nbsp; !</b> Sobrecarga individual</div>
 <div id="plot37"></div>
@@ -159,7 +194,7 @@ function panels36(){
  if(!projectData)return
  panel36('main36',dateCut());panel36('weekBalance37',dateCut(),true);panel36('ab36',dateCut())
  if($('curvePicker').open)panel36('picker36',$('curveDay').value,true)
- window.repaintDrill36?.();if($('status37').value==='net')window.weekly37?.()
+ window.repaintDrill36?.();if(['net','pending38'].includes($('status37').value))window.weekly37?.()
 }
 async function update36(){
  const ref=projectData,p=selected
@@ -419,8 +454,160 @@ for(const bar of document.querySelectorAll('[data-zoom]')){
  function storage(){return 'amp:weekly:v37:'+String(selected)}
  function capacity(id,d){const v=limits[d]?.[id];return !id?0:Number.isFinite(v)?v:def(d)}
  function include(id){return person===all||id===person}
+function calc38(members,rate,count,allow,priority){
+ const cents=v=>Math.round(100*v),unit=cents(rate)
+ if(!(unit>0))throw Error('Capacidad inválida')
+ const a=members.map(m=>({id:m.id,ex:Math.max(0,cents(m.h)-cents(m.cap)),free:Math.max(0,cents(m.cap)-cents(m.h)),inside:0,assigned:0})),sum=k=>a.reduce((s,r)=>s+r[k],0)
+ function split(dem,available){
+  const total=dem.reduce((s,x)=>s+x,0),give=Math.min(total,available)
+  let left=give
+  const out=dem.map((n,i)=>{const v=a[i].id===priority?Math.min(n,left):0;left-=v;return v})
+  const denom=total-give+left,rem=[]
+  let used=0
+  if(left&&denom){
+   dem.forEach((v,i)=>{let exact=(v-out[i])*left/denom,base=Math.floor(exact);out[i]+=base;used+=base;rem.push([exact-base,i])})
+   rem.sort((x,y)=>y[0]-x[0]).slice(0,left-used).forEach(([,i])=>out[i]++)
+  }
+  return out
+ }
+ const inside=split(a.map(r=>r.ex),allow?sum('free'):0)
+ a.forEach((r,i)=>{r.inside=inside[i];r.need=r.ex-r.inside;r.solo=Math.ceil(r.need/unit)})
+ const need=sum('need'),pool=Math.ceil(need/unit),ext=split(a.map(r=>r.need),Math.min(pool,count)*unit)
+ a.forEach((r,i)=>{r.assigned=ext[i];r.left=r.need-r.assigned})
+ let donors=a.filter(r=>r.free).map(r=>({...r})),moves=[],j=0,slot=0,space=unit
+ for(const r of a){
+  let n=r.inside
+  while(n>0){const d=donors[j],v=Math.min(n,d.free);moves.push([d.id,r.id,v,true]);n-=v;d.free-=v;if(!d.free)j++}
+  n=r.assigned
+  while(n>0){const v=Math.min(n,space);moves.push([slot+1,r.id,v,false]);n-=v;space-=v;if(!space){slot++;space=unit}}
+ }
+ return {a,moves,count,rate,unit,need,pool,solo:sum('solo'),lack:Math.max(0,pool-count),left:sum('left'),inside:sum('inside'),assigned:sum('assigned')}
+}
+function daily38(due,mode){
+ const a=due.map(v=>Math.round(v*100))
+ if(mode==='due')return a
+ const days=[]
+ let i=0
+ while(i<5){
+  let n=1,s=0,best=0
+  for(let j=i;j<5;j++){s+=a[j];if(s*n>=best*(j-i+1)){best=s;n=j-i+1}}
+  for(let j=0;j<n;j++)days.push(Math.floor(best/n)+(j<best%n?1:0))
+  i+=n
+ }
+ return days
+}
+function unit38(h,i){const v=Math.round(h*100);return (Math.floor(v/5)+(i<v%5?1:0))/100}
+function week38(d,ids,scheduled,capacity,rate,count,allow,priority,mode,prefs,plus){
+ const loads=ids.map(id=>daily38(scheduled.get(id)||[0,0,0,0,0],mode))
+ const days=Array.from({length:5},(_,i)=>{
+ const date=plus(d,i),a=ids.map((id,k)=>({id,h:loads[k][i]/100,cap:unit38(capacity(id,d),i)}))
+ const chosen=prefs[date]??priority
+ const r=calc38(a,unit38(rate,i),count(date),allow,ids.includes(chosen)?chosen:'*')
+ return {...r,date,work:a}
+ })
+ const sum=k=>days.reduce((s,r)=>s+r[k],0),a=ids.map((id,k)=>{
+ const items=days.map(v=>v.a[k]),total=k=>items.reduce((s,r)=>s+r[k],0)
+ return {id,ex:total('ex'),inside:total('inside'),need:total('need'),assigned:total('assigned'),left:total('left'),solo:Math.max(...items.map(v=>v.solo))}
+ })
+ const top=days.reduce((x,y)=>y.pool>x.pool||y.pool===x.pool&&y.need>x.need?y:x)
+ return {d,days,a,peak:top.date,need:sum('need'),pool:top.pool,count:top.count,available:days.reduce((s,t)=>s+t.count*t.unit,0),rate,unit:sum('unit'),inside:sum('inside'),assigned:sum('assigned'),left:sum('left'),lack:Math.max(...days.map(z=>z.lack)),solo:Math.max(...days.map(z=>z.solo)),moves:days.flatMap(z=>z.moves.map(v=>[...v,z.date]))}
+}
+ const ui=k=>el(k+'38'),hh38=c=>fmt(c/100),name38=i=>label(i),mn38=m=>new Date(m+'-01T12:00:00Z').toLocaleDateString('es-MX',{month:'long',year:'numeric',timeZone:'UTC'})
+ let settings={},book38=[],report38={},actual38,month38='',save38=true,scope38=new Map(),un38=0
+ function init38(){
+  const deflt={pool:0,months:{},prefs:{},mode:'even',hours:'',free:false,priority:'*'}
+  try{settings={...deflt,...JSON.parse(localStorage.getItem(storage()+':apoyo')||'{}')}}catch{settings=deflt}
+  ui('mode').value=settings.mode;ui('pool').value=settings.pool;ui('hours').value=settings.hours;ui('free').checked=settings.free;month38=''
+ }
+ function keep38(){
+  try{localStorage.setItem(storage()+':apoyo',JSON.stringify(settings));save38=true}catch{save38=false}
+  if(active&&projectData&&!el('excel').disabled)sim38()
+ }
+ function sim38(){
+  const tab=(cols,body)=>'<table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'
+  const cells=r=>r.map(c=>'<td>'+c+'</td>').join('')
+  const highlight=v=>'<b class="'+(v>0?'risk37':'ok38')+'">'+fmt(v)+'</b>'
+  const hr=d=>Number(settings.hours)||def(d)
+  const cnt=d=>settings.months[d.slice(0,7)]??settings.pool
+  const run=d=>week38(d,persons,scope38.get(d)||new Map(),capacity,hr(d),cnt,settings.free,settings.priority,settings.mode,settings.prefs,plus)
+  const scheduled=Array.from(scope38.keys()).sort()
+  book38=scheduled.map(run)
+  let x=actual38=book38.find(z=>z.d===focus)||run(focus)
+  const ms38=new Map()
+  for(const week of book38)for(const day of week.days){
+   const v={...day,peak:day.date,d:week.d},m=day.date.slice(0,7)
+   if(!ms38.has(m))ms38.set(m,{m,top:v,miss:0,left:0})
+   const r=ms38.get(m)
+   if(v.pool>r.top.pool||v.pool===r.top.pool&&v.left>r.top.left)r.top=v
+   r.miss+=Number(v.left>0);r.left+=v.left
+  }
+  const monthRows=[...ms38.values()],opts=[...ms38.keys()]
+  if(!opts.includes(month38))month38=opts.includes(focus.slice(0,7))?focus.slice(0,7):opts[0]||''
+  ui('month').replaceChildren(...opts.map(m=>new Option(mn38(m),m)));ui('month').value=month38
+  ui('qty').disabled=!month38
+  if(document.activeElement!==ui('qty'))ui('qty').value=settings.months[month38]??''
+  ui('qty').placeholder=String(settings.pool)
+  ui('hours').placeholder=String(def(focus))
+  ui('hint').textContent='Proyecto completo · '+focus+' al '+plus(focus,6)+' · '+fmt(x.rate)+' h por apoyo · '+el('status').selectedOptions[0].text+(settings.months[focus.slice(0,7)]!=null?' · Cantidad específica del mes':'')
+  ui('out').innerHTML=[['Pico diario · apoyos',x.pool],['Disponibles en el pico',x.count],['Máximo que falta',highlight(x.lack)],['HH sin cubrir',highlight(x.left/100)],['HH internas usadas',hh38(x.inside)]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')
+  ui('summary').textContent='Necesidad semanal de '+hh38(x.need)+' h tras apoyo interno. En el pico diario con personal exclusivo se requieren '+x.solo+' apoyos. Compartiendo horas bastan '+x.pool+'. '+(x.available>x.assigned?hh38(x.available-x.assigned)+' h adicionales libres. ':'')+(un38?fmt(un38)+' h sin fecha fuera de la simulación. ':'')+(save38?'':'Ajustes temporales. No fue posible guardarlos.')
+  ui('monthly').innerHTML=tab(['Mes','Pico de apoyos','Día pico','Disponibles','Faltan en pico','Días con déficit','HH faltantes'],monthRows.map(({m,top:t,miss,left})=>'<tr class="'+(m===focus.slice(0,7)?'sel38':'')+'">'+cells([mn38(m),t.pool,'<button type="button" data-m38="'+m+'" data-go38="'+t.d+'">'+short(t.peak)+'</button>',t.count,highlight(t.lack),miss,hh38(left)])+'</tr>').join(''))
+  const who=v=>v[3]?name38(v[0]):'Apoyo '+v[0]
+   const dates=x.days.map((z,i)=>['Lun','Mar','Mié','Jue','Vie'][i]+' '+short(z.date))
+ const grid=(title,vals,cls='')=>'<tr class="'+cls+'">'+cells(['<b>'+title+'</b>',...vals])+'</tr>'
+ const numrow=(title,fn,cls='')=>grid(title,x.days.map(fn),cls)
+ let req=numrow('Apoyos necesarios',v=>'<strong>'+v.pool+'</strong>','sel38')+numrow('Disponibles',v=>v.count)+numrow('Faltan',v=>highlight(v.lack))+numrow('Horas sin cubrir',v=>highlight(v.left/100))
+ req+=numrow('Prioridad del día',v=>'<select data-prio38="'+v.date+'" aria-label="Prioridad '+v.date+'">'+[['','General'],['*','Proporcional'],...persons.filter(Boolean).map(i=>[i,name38(i)])].map(([i,l])=>'<option value="'+esc(i)+'" '+((settings.prefs[v.date]||'')===i?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select>')
+ ui('daily').innerHTML=tab(['Semana',...dates],req+x.a.map((r,i)=>numrow(esc(name38(r.id)),v=>{
+  const a=v.a[i];return '<b>'+a.solo+' pers.</b> · '+hh38(a.need)+' h<br><small>'+hh38(a.assigned)+' h asignadas</small>'+(a.left?'<br><span class="risk37">'+hh38(a.left)+' h faltan</span>':'')
+ })).join(''))
+ const slots=new Map()
+ x.days.forEach((z,i)=>z.moves.forEach(v=>{let title=esc(who(v))+(v[3]?' · interno':'');if(!slots.has(title))slots.set(title,[[],[],[],[],[]]);slots.get(title)[i].push(esc(name38(v[1]))+' · '+hh38(v[2])+' h')}))
+ ui('rota').innerHTML=slots.size?tab(['Quién apoya',...dates],[...slots].map(([s,l])=>grid(s,l.map(items=>items.join('<br>')||'Libre'))).join('')):x.need?'Agrega apoyos disponibles para simular su rotación.':'No se necesitan apoyos en esta semana.'
+ const next=run(plus(focus,7)),nextM=plus(plus(focus,4).slice(0,7)+'-01',32).slice(0,7),nextPeak=ms38.get(nextM)?.top
+ const future=(title,v)=>'<div><small>'+title+'</small><strong>'+v.pool+' necesarios · '+v.lack+' faltan</strong><small>'+(v.pool?'Pico '+v.peak:'Sin sobrecarga programada')+'</small></div>'
+ ui('ahead').innerHTML=future('Semana siguiente · '+short(next.d),next)+future('Mes siguiente · '+mn38(nextM),nextPeak||{pool:0,lack:0})
+ ui('weeklabel').textContent=focus+' al '+plus(focus,4)
+ const map=new Map(x.a.map(v=>[v.id,v]))
+  for(const [i,m] of week(focus).members.entries()){
+   let v=map.get(m.id),td=el('people').querySelector('[data-row38="'+i+'"]')
+   if(td)td.innerHTML='<strong>'+fmt(v.need/x.unit)+'</strong> equiv.<br>'+v.solo+' exclusivos'
+   let z=el('people').querySelector('[data-given38="'+i+'"]')
+   if(z)z.textContent=hh38(v.inside+v.assigned)+' h'
+   let b=el('people').querySelector('[data-left38="'+i+'"]')
+   if(b)b.innerHTML=highlight(v.left/100)+' h'
+  }
+  report38={'Apoyos por mes':[['Mes','Pico','Día pico','Disponibles','Faltan en pico','Días con déficit','HH faltantes'],...monthRows.map(({m,top:t,miss,left})=>[m,t.pool,t.peak,t.count,t.lack,miss,left/100])],
+  'Simulación semanal':[['Semana','HH por apoyo','Necesarios compartidos','Disponibles en el pico','Máximo faltante','Responsable','Exceso HH','Apoyo interno HH','Equivalentes','Exclusivos','Apoyo externo HH','HH pendientes'],...book38.flatMap(z=>z.a.map(v=>[z.d,z.rate,z.pool,z.count,z.lack,name38(v.id),v.ex/100,v.inside/100,round(v.need/z.unit),v.solo,v.assigned/100,v.left/100]))],
+  'Apoyos diarios':[['Fecha','Apoyos necesarios','Disponibles','Faltan','Responsable','Carga HH','Capacidad','Exceso HH','Internas HH','Exclusivos','Apoyo externo HH','Pendientes HH'],...book38.flatMap(z=>z.days.flatMap(t=>t.a.map((v,i)=>[t.date,t.pool,t.count,t.lack,name38(v.id),t.work[i].h,t.work[i].cap,v.ex/100,v.inside/100,v.solo,v.assigned/100,v.left/100])))],
+  'Rotación de apoyos':[['Día','Origen','Persona','Responsable','HH'],...book38.flatMap(z=>z.moves.map(v=>[v[4],v[3]?'Interno':'Adicional',who(v),name38(v[1]),v[2]/100]))]}
+ }
+ for(const k of ['pool','hours','qty'])ui(k).oninput=()=>{
+  const node=ui(k);if(k==='hours'&&node.value!==''&&Number(node.value)<.05)return;if(!node.checkValidity()||!Number.isSafeInteger(Math.round(Number(node.value)*100)))return
+  if(k==='qty'){if(node.value==='')delete settings.months[month38];else settings.months[month38]=Number(node.value)}
+  else settings[k]=k==='hours'&&node.value===''?'':Number(node.value)
+  keep38()
+ }
+ ui('free').onchange=()=>{settings.free=ui('free').checked;keep38()}
+ ui('priority').onchange=()=>{settings.priority=ui('priority').value;keep38()}
+ ui('month').onchange=()=>{month38=ui('month').value;sim38()}
+ ui('clear').onclick=()=>{settings.months={};keep38()}
+ ui('monthly').onclick=e=>{let d=e.target.dataset.go38;if(d){focus=start=d;month38=e.target.dataset.m38||d.slice(0,7);draw();ui('box').scrollIntoView({block:'start'})}}
+ ui('jump').onclick=()=>el('detail').scrollIntoView({block:'start'})
+ function go38(d,m){focus=d;start=d;month38=m||d.slice(0,7);draw()}
+ ui('box').addEventListener('click',e=>{
+ const action=e.target.dataset.nav38;if(!action||el('excel').disabled)return
+ const n=action.startsWith('-')?-1:1
+ if(action.endsWith('w'))go38(plus(focus,n*7))
+ else {const day1=plus(focus,4).slice(0,7)+'-01',new1=plus(day1,n>0?32:-1).slice(0,7)+'-01';go38(plus(mon(new1),plus(mon(new1),4)<new1?7:0),new1.slice(0,7))}
+ })
+ ui('mode').onchange=()=>{settings.mode=ui('mode').value;keep38()}
+ ui('daily').onchange=e=>{const date=e.target.dataset.prio38;if(!date)return;if(e.target.value)settings.prefs[date]=e.target.value;else delete settings.prefs[date];keep38()}
  function prepare(){
-  if(!active||!projectData)return;el('wk').hidden=false;el('design').hidden=true;
+  if(!active||!projectData)return;
+  if(String(selected)!==project)init38()
+  scope38=new Map();un38=0;
+el('wk').hidden=false;el('design').hidden=true;
   const p=String(selected),changed=p!==project;
   if(changed){project=p;person=all;el('status').value='all';limits={};persist=true;try{limits=JSON.parse(localStorage.getItem(storage())||'{}')||{}}catch{persist=false}}
   if(changed||cut!==dateCut()){cut=dateCut();focus=mon(cut);start=focus}
@@ -429,16 +616,25 @@ for(const bar of document.querySelectorAll('[data-zoom]')){
   if(!ids.includes(person))person=all;
   el('person').replaceChildren(new Option('Todo el equipo',all),...persons.map(id=>new Option(label(id),id)));el('person').value=person;
   weeks=new Map();rows=[];cache=Object.create(null);stats={missing:0,noDate:0,hh:0,unassigned:0};
-  const net=el('status').value==='net',bal=net?read36(cut):null
+  ui('priority').replaceChildren(new Option('Todos proporcionalmente','*'),...persons.filter(Boolean).map(i=>new Option(label(i),i)))
+  ui('priority').value=persons.includes(settings.priority)?settings.priority:'*'
+  const net=['net','pending38'].includes(el('status').value),bal=net?read36(cut):null
   el('excel').disabled=net&&!bal
-  if(net&&!bal){el('plot').textContent=hh36.msg||'Consultando horas…';el('people').replaceChildren();return}
+  ui('box').hidden=net&&!bal;el('cards').hidden=net&&!bal;if(net&&!bal){el('cards').replaceChildren();el('note').textContent='';el('items').replaceChildren();el('apply').disabled=el('reset').disabled=true;}el('detail').hidden=net&&!bal;el('docs').hidden=net&&!bal; if(net&&!bal){el('plot').textContent=hh36.msg||'Consultando horas…';el('people').replaceChildren();return}
   for(const d of ds){
-   const id=key(d.responsable);if(!include(id))continue;
+   const id=key(d.responsable);
    let b=budget(d);const a=avanceFechas(d);
    if(net){let consumed=Math.max(0,bal.map.get(d).used);b=b.map(h=>{const full=Math.round(h*100),used=Math.min(consumed,full);consumed-=used;return (full-used)/100})}
    for(let i=0;i<3;i++){
-    const done=!!a[i]&&a[i]<=cut;if(done&&el('status').value==='open')continue;
+    const done=!!a[i]&&a[i]<=cut;if(done&&['open','pending38'].includes(el('status').value))continue;
     const h=Number(b[i])||0,plan=d.planeadas[i],wk=plan?mon(plan):'';
+    if(wk){
+     if(!scope38.has(wk))scope38.set(wk,new Map())
+     const sched=scope38.get(wk)
+     if(!sched.has(id))sched.set(id,[0,0,0,0,0])
+     sched.get(id)[Math.min(4,Math.round((ms(plan)-ms(wk))/day))]+=h
+    }else un38+=h
+    if(!include(id))continue
     const item={id,name:d.nombre,tipo:d.tipo,hito:'R'+(i+1),plan,wk,h,done};
     rows.push(item);
     if(!h&&!net)stats.missing++;
@@ -461,7 +657,7 @@ for(const bar of document.querySelectorAll('[data-zoom]')){
  }
  function visible(){return Array.from({length:+el('size').value},(_,i)=>week(plus(start,i*7)))}
  function draw(){
-  if(!active||!projectData)return;
+  if(!active||!projectData||el('excel').disabled)return;
   const list=visible(),last=plus(list.at(-1).d,6);
   if(focus<start||focus>last)focus=start;
   const x=week(focus),sum=k=>list.reduce((s,w)=>s+w[k],0),over=list.filter(w=>w.diff>0).length;
@@ -481,7 +677,8 @@ for(const bar of document.querySelectorAll('[data-zoom]')){
   el('detail').textContent=focus+' al '+plus(focus,6)+' · '+fmt(x.h)+' / '+fmt(x.cap)+' h'+(x.diff>0?' · Exceso de '+fmt(x.diff)+' h':'')+(x.risk?' · Personas con sobrecarga '+x.risk:'');
   el('team').hidden=person===all;
   function table(head,body){return '<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'}
-  el('people').innerHTML=table(['Responsable','Hitos','HH programadas','HH disponibles','Ocupación','Balance'],x.members.map((m,i)=>'<tr><td><button data-member="'+i+'">'+esc(label(m.id))+'</button></td><td>'+m.n+'</td><td>'+fmt(m.h)+'</td><td>'+(m.id?'<input type="number" min="0" max="168" step="any" data-cap="'+i+'" value="'+m.cap+'" aria-label="Disponibilidad de '+esc(label(m.id))+'">':'—')+'</td><td>'+(m.cap?pct(m.h/m.cap):'—')+'</td><td class="'+(m.diff>0?'risk37':'')+'">'+(!m.id?'Por asignar':m.diff>0?'Exceso de '+fmt(m.diff)+' h':m.diff===0?'Sin margen':fmt(-m.diff)+' h libres')+'</td></tr>').join(''));
+  el('people').innerHTML=table(['Responsable','Hitos','HH programadas','HH disponibles','Ocupación','Balance','Apoyo semanal / pico exclusivo','HH de apoyo','Faltan'],x.members.map((m,i)=>'<tr><td><button data-member="'+i+'">'+esc(label(m.id))+'</button></td><td>'+m.n+'</td><td>'+fmt(m.h)+'</td><td>'+(m.id?'<input type="number" min="0" max="168" step="any" data-cap="'+i+'" value="'+m.cap+'" aria-label="Disponibilidad de '+esc(label(m.id))+'">':'—')+'</td><td>'+(m.cap?pct(m.h/m.cap):'—')+'</td><td class="'+(m.diff>0?'risk37':'')+'">'+(!m.id?'Por asignar':m.diff>0?'Exceso de '+fmt(m.diff)+' h':m.diff===0?'Sin margen':fmt(-m.diff)+' h libres')+'</td><td data-row38="'+i+'"></td><td data-given38="'+i+'"></td><td data-left38="'+i+'"></td></tr>').join(''));
+  sim38();
   el('saved').textContent=persist?'Ajustes locales de este navegador.':'Sin almacenamiento local. Los cambios duran esta sesión.';
   el('apply').disabled=el('reset').disabled=!x.members.some(m=>m.id);
   el('count').textContent='Detalle de la semana · '+x.items.length+' hitos';
@@ -504,7 +701,7 @@ for(const bar of document.querySelectorAll('[data-zoom]')){
  window.weekly37=prepare;
  el('s').onclick=()=>toggle(false);el('h').onclick=()=>toggle(true);
  el('person').onchange=e=>{person=e.target.value;prepare()};el('team').onclick=()=>{person=all;prepare()};el('status').onchange=prepare;
- el('plot').onclick=e=>{const g=e.target.closest('[data-week]');if(g){focus=g.dataset.week;const left=el('plot').scrollLeft;draw();el('plot').scrollLeft=left}};
+ el('plot').onclick=e=>{const g=e.target.closest('[data-week]');if(g){focus=g.dataset.week;month38=focus.slice(0,7);const left=el('plot').scrollLeft;draw();el('plot').scrollLeft=left}};
  el('plot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
  el('people').onclick=e=>{if(e.target.dataset.member!=null){person=week(focus).members[+e.target.dataset.member].id;prepare()}};
  el('apply').onclick=()=>save(false);el('reset').onclick=()=>save(true);
@@ -513,7 +710,7 @@ for(const bar of document.querySelectorAll('[data-zoom]')){
  el('excel').onclick=()=>{
   if(!projectData)return;
   const arr=visible(),end=plus(arr.at(-1).d,6);
-  ampExcel('Carga_semanal',{'Resumen':[['Proyecto',projectName()],['Filtro',el('person').selectedOptions[0].text],['Hitos',el('status').selectedOptions[0].text],['Corte',cut],['Desde',start],['Hasta',end],['Criterio','HH del hito en la semana de entrega. Capacidad local editable.'],['Hitos sin fecha en el filtro',stats.noDate],['HH sin fecha',stats.hh],['Hitos sin presupuesto',stats.missing]],'Semanas':[['Lunes','Domingo','HH','Capacidad','Exceso','Personas con exceso'],...arr.map(w=>[w.d,plus(w.d,6),w.h,w.cap,Math.max(0,w.diff),w.risk])],'Responsables':[['Semana','Responsable','Hitos','HH','Disponibles','Exceso'],...arr.flatMap(w=>w.members.map(m=>[w.d,label(m.id),m.n,m.h,m.cap,m.id?Math.max(0,m.diff):'']))],'Hitos':[['Semana','Fecha','Entregable','Tipo','Responsable','Hito','HH','Atendido'],...rows.filter(r=>!r.wk||(r.wk>=start&&r.wk<=end)).map(r=>[r.wk||'Sin fecha',r.plan||'',r.name,r.tipo,label(r.id),r.hito,r.h,r.done?'Sí':'No'])]},projectName())
+  ampExcel('Carga_semanal',{...report38,'Resumen':[['Proyecto',projectName()],['Filtro',el('person').selectedOptions[0].text],['Hitos',el('status').selectedOptions[0].text],['Corte',cut],['Desde',start],['Hasta',end],['Simulación',ui('mode').selectedOptions[0].text],['Horas libres del equipo',settings.free?'Sí':'No'],['Alcance de apoyos','Proyecto completo · semanas con hitos fechados'],['Criterio','HH del hito en la semana de entrega. Capacidad local editable.'],['Hitos sin fecha en el filtro',stats.noDate],['HH sin fecha',stats.hh],['Hitos sin presupuesto',stats.missing]],'Semanas':[['Lunes','Domingo','HH','Capacidad','Exceso','Personas con exceso'],...arr.map(w=>[w.d,plus(w.d,6),w.h,w.cap,Math.max(0,w.diff),w.risk])],'Responsables':[['Semana','Responsable','Hitos','HH','Disponibles','Exceso'],...arr.flatMap(w=>w.members.map(m=>[w.d,label(m.id),m.n,m.h,m.cap,m.id?Math.max(0,m.diff):'']))],'Hitos':[['Semana','Fecha','Entregable','Tipo','Responsable','Hito','HH','Atendido'],...rows.filter(r=>!r.wk||(r.wk>=start&&r.wk<=end)).map(r=>[r.wk||'Sin fecha',r.plan||'',r.name,r.tipo,label(r.id),r.hito,r.h,r.done?'Sí':'No'])]},projectName())
  }
 })();
 
