@@ -30,7 +30,7 @@
 #wk37 .sim38 .sc38{overflow:auto;max-height:360px}
 #wk37 .sim38 button{white-space:normal}#wk37 .sim38 .ok38{color:var(--cap37);font-weight:bold}
 #ahead3837{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0 18px}#ahead3837 div{padding:10px;border-left:4px solid var(--cap37);background:#13836d10}#ahead3837 strong{display:block;font-size:16px}#wk37 .sim38 .sc38 table{min-width:830px}#wk37 #daily3837 td,#wk37 #rota3837 td{min-width:125px}#wk37 #daily3837 select{width:115px}#wk37 #daily3837 table tr>:first-child,#wk37 #rota3837 table tr>:first-child{min-width:150px!important}</style>
-<section class="sim38" id="box3837">
+<section class="sim38" id="box3837" style="display:none!important" aria-hidden="true">
 <div class="spread37"><h3>Simulador de personal de apoyo</h3><button type="button" id="jump3837">Ver apoyo por responsable ↓</button></div>
 <div class="row">
 <label>Apoyos adicionales<input id="pool3837" type="number" min="0" step="1" value="0"></label>
@@ -521,7 +521,7 @@ function week38(d,ids,scheduled,capacity,rate,count,allow,priority,mode,prefs,pl
  }
  function keep38(){
   try{localStorage.setItem(storage()+':apoyo',JSON.stringify(settings));save38=true}catch{save38=false}
-  if(active&&projectData&&!el('excel').disabled)sim38()
+  if(false)sim38()
  }
  function sim38(){
   const tab=(cols,body)=>'<table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'
@@ -677,8 +677,8 @@ el('wk').hidden=false;el('design').hidden=true;
   el('detail').textContent=focus+' al '+plus(focus,6)+' · '+fmt(x.h)+' / '+fmt(x.cap)+' h'+(x.diff>0?' · Exceso de '+fmt(x.diff)+' h':'')+(x.risk?' · Personas con sobrecarga '+x.risk:'');
   el('team').hidden=person===all;
   function table(head,body){return '<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'}
-  el('people').innerHTML=table(['Responsable','Hitos','HH programadas','HH disponibles','Ocupación','Balance','Apoyo semanal / pico exclusivo','HH de apoyo','Faltan'],x.members.map((m,i)=>'<tr><td><button data-member="'+i+'">'+esc(label(m.id))+'</button></td><td>'+m.n+'</td><td>'+fmt(m.h)+'</td><td>'+(m.id?'<input type="number" min="0" max="168" step="any" data-cap="'+i+'" value="'+m.cap+'" aria-label="Disponibilidad de '+esc(label(m.id))+'">':'—')+'</td><td>'+(m.cap?pct(m.h/m.cap):'—')+'</td><td class="'+(m.diff>0?'risk37':'')+'">'+(!m.id?'Por asignar':m.diff>0?'Exceso de '+fmt(m.diff)+' h':m.diff===0?'Sin margen':fmt(-m.diff)+' h libres')+'</td><td data-row38="'+i+'"></td><td data-given38="'+i+'"></td><td data-left38="'+i+'"></td></tr>').join(''));
-  sim38();
+  el('people').innerHTML=table(['Responsable','Hitos','HH programadas','HH disponibles','Ocupación','Balance'],x.members.map((m,i)=>'<tr><td><button data-member="'+i+'">'+esc(label(m.id))+'</button></td><td>'+m.n+'</td><td>'+fmt(m.h)+'</td><td>'+(m.id?'<input type="number" min="0" max="168" step="any" data-cap="'+i+'" value="'+m.cap+'" aria-label="Disponibilidad de '+esc(label(m.id))+'">':'—')+'</td><td>'+(m.cap?pct(m.h/m.cap):'—')+'</td><td class="'+(m.diff>0?'risk37':'')+'">'+(!m.id?'Por asignar':m.diff>0?'Exceso de '+fmt(m.diff)+' h':m.diff===0?'Sin margen':fmt(-m.diff)+' h libres')+'</td></tr>').join(''));
+  // Simulador de apoyos desactivado.
   el('saved').textContent=persist?'Ajustes locales de este navegador.':'Sin almacenamiento local. Los cambios duran esta sesión.';
   el('apply').disabled=el('reset').disabled=!x.members.some(m=>m.id);
   el('count').textContent='Detalle de la semana · '+x.items.length+' hitos';
@@ -710,7 +710,7 @@ el('wk').hidden=false;el('design').hidden=true;
  el('excel').onclick=()=>{
   if(!projectData)return;
   const arr=visible(),end=plus(arr.at(-1).d,6);
-  ampExcel('Carga_semanal',{...report38,'Resumen':[['Proyecto',projectName()],['Filtro',el('person').selectedOptions[0].text],['Hitos',el('status').selectedOptions[0].text],['Corte',cut],['Desde',start],['Hasta',end],['Simulación',ui('mode').selectedOptions[0].text],['Horas libres del equipo',settings.free?'Sí':'No'],['Alcance de apoyos','Proyecto completo · semanas con hitos fechados'],['Criterio','HH del hito en la semana de entrega. Capacidad local editable.'],['Hitos sin fecha en el filtro',stats.noDate],['HH sin fecha',stats.hh],['Hitos sin presupuesto',stats.missing]],'Semanas':[['Lunes','Domingo','HH','Capacidad','Exceso','Personas con exceso'],...arr.map(w=>[w.d,plus(w.d,6),w.h,w.cap,Math.max(0,w.diff),w.risk])],'Responsables':[['Semana','Responsable','Hitos','HH','Disponibles','Exceso'],...arr.flatMap(w=>w.members.map(m=>[w.d,label(m.id),m.n,m.h,m.cap,m.id?Math.max(0,m.diff):'']))],'Hitos':[['Semana','Fecha','Entregable','Tipo','Responsable','Hito','HH','Atendido'],...rows.filter(r=>!r.wk||(r.wk>=start&&r.wk<=end)).map(r=>[r.wk||'Sin fecha',r.plan||'',r.name,r.tipo,label(r.id),r.hito,r.h,r.done?'Sí':'No'])]},projectName())
+  ampExcel('Carga_semanal',{'Resumen':[['Proyecto',projectName()],['Filtro',el('person').selectedOptions[0].text],['Hitos',el('status').selectedOptions[0].text],['Corte',cut],['Desde',start],['Hasta',end],['Criterio','HH del hito en la semana de entrega. Capacidad local editable.'],['Hitos sin fecha en el filtro',stats.noDate],['HH sin fecha',stats.hh],['Hitos sin presupuesto',stats.missing]],'Semanas':[['Lunes','Domingo','HH','Capacidad','Exceso','Personas con exceso'],...arr.map(w=>[w.d,plus(w.d,6),w.h,w.cap,Math.max(0,w.diff),w.risk])],'Responsables':[['Semana','Responsable','Hitos','HH','Disponibles','Exceso'],...arr.flatMap(w=>w.members.map(m=>[w.d,label(m.id),m.n,m.h,m.cap,m.id?Math.max(0,m.diff):'']))],'Hitos':[['Semana','Fecha','Entregable','Tipo','Responsable','Hito','HH','Atendido'],...rows.filter(r=>!r.wk||(r.wk>=start&&r.wk<=end)).map(r=>[r.wk||'Sin fecha',r.plan||'',r.name,r.tipo,label(r.id),r.hito,r.h,r.done?'Sí':'No'])]},projectName())
  }
 })();
 
